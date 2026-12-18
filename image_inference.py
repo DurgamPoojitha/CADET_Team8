@@ -730,12 +730,10 @@ def _draw_face_box(rgb: np.ndarray, bbox: tuple[int, int, int, int] | None, crop
     vis = rgb.copy()
     h, w = vis.shape[:2]
     thickness = max(2, min(h, w) // 160)
-    # Draw padded square crop box in dark/muted tone
     cx0, cy0, cx1, cy1 = crop_rect
-    cv2.rectangle(vis, (cx0, cy0), (cx1, cy1), (107, 96, 87), thickness)
-    if bbox is not None and not used_fallback:
-        x1, y1, x2, y2 = bbox
-        cv2.rectangle(vis, (x1, y1), (x2, y2), (196, 90, 0), thickness)
+    # Signal orange crop square (matches Video's margin 1.3x box visualization)
+    box_color = (107, 96, 87) if used_fallback else (196, 90, 0)
+    cv2.rectangle(vis, (cx0, cy0), (cx1, cy1), box_color, thickness)
     return vis
 
 

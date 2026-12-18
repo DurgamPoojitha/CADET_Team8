@@ -476,20 +476,26 @@ def render() -> None:
             unsafe_allow_html=True,
         )
 
-    # Input inspection: Original | Detected Face Region | Processed Model Input
-    st.markdown('<p class="label-sc" style="margin-top:.8rem">Input inspection pipeline</p>', unsafe_allow_html=True)
-    p_cols = st.columns(3)
-    with p_cols[0]:
-        st.image(ev["original_rgb"], caption=f"Original ({ev['video_meta']['width']}×{ev['video_meta']['height']})", use_container_width=True)
-    with p_cols[1]:
-        box_cap = (
-            "Pre-cropped 320×320 test face"
-            if ev["skip_face_crop"]
-            else ("Central square fallback (no face detected)" if ev["used_fallback_crop"] else f"Detected face ({ev['detector_used']}, margin 1.3×)")
-        )
-        st.image(ev["face_box_rgb"], caption=box_cap, use_container_width=True)
-    with p_cols[2]:
-        st.image(ev["model_input_rgb"], caption="Processed Model Input (299×299)", use_container_width=True)
+    # Image metadata metrics (matching Video tab's 4-metric layout)
+    meta_img = ev["video_meta"]
+    det_label_map = {
+        "mtcnn": "MTCNN",
+        "haar_fallback": "Haar (fallback)",
+        "haar_cascade": "Haar cascade",
+        "center_fallback": "Center fallback",
+        "pre_cropped_test_sample": "Pre-cropped",
+    }
+    det_short = det_label_map.get(ev["detector_used"], str(ev["detector_used"]))
+
+    m_cols = st.columns(4)
+    with m_cols[0]:
+        st.metric("Resolution", f"{meta_img['width']} × {meta_img['height']}")
+    with m_cols[1]:
+        st.metric("Crop Size", f"{meta_img['crop_size']} × {meta_img['crop_size']}")
+    with m_cols[2]:
+        st.metric("Model Input", f"{meta_img['input_size']} × {meta_img['input_size']}")
+    with m_cols[3]:
+        st.metric("Detector", det_short)
 
     if ev["used_fallback_crop"]:
         st.markdown("""
@@ -498,6 +504,36 @@ def render() -> None:
   The original notebook's centered-square crop fallback was applied.
 </div>
 """, unsafe_allow_html=True)
+    elif ev["skip_face_crop"]:
+        st.caption("ℹ Held-out test sample is already face-cropped (320 × 320) from `image_dataset_v1`; no second crop applied.")
+    else:
+        st.caption(f"ℹ Face detection selected the primary (largest) face box via {det_short} as specified in the evaluation protocol.")
+
+    # Detected face bounding box expander (matching Video tab)
+    crop_rect = ev.get("crop_rect") or [0, 0, meta_img["width"], meta_img["height"]]
+    with st.expander("Detected face bounding box", expanded=False):
+        if ev["skip_face_crop"]:
+            exp_cap = f"Pre-cropped test face [x0={crop_rect[0]}, y0={crop_rect[1]}, x1={crop_rect[2]}, y1={crop_rect[3]}] (margin 1.3×)"
+        elif ev["used_fallback_crop"]:
+            exp_cap = f"Centered square fallback [x0={crop_rect[0]}, y0={crop_rect[1]}, x1={crop_rect[2]}, y1={crop_rect[3]}] (no face detected)"
+        else:
+            exp_cap = f"{det_short} detection [x0={crop_rect[0]}, y0={crop_rect[1]}, x1={crop_rect[2]}, y1={crop_rect[3]}] (margin 1.3×)"
+        st.image(ev["face_box_rgb"], caption=exp_cap, width=280)
+
+    # Input inspection: Original | Detected Face Region | Processed Model Input
+    st.markdown('<p class="label-sc" style="margin-top:.8rem">Input inspection pipeline</p>', unsafe_allow_html=True)
+    p_cols = st.columns(3)
+    with p_cols[0]:
+        st.image(ev["original_rgb"], caption=f"Original ({meta_img['width']}×{meta_img['height']})", use_container_width=True)
+    with p_cols[1]:
+        box_cap = (
+            "Pre-cropped 320×320 test face"
+            if ev["skip_face_crop"]
+            else ("Central square fallback (no face detected)" if ev["used_fallback_crop"] else f"Detected face ({det_short}, margin 1.3×)")
+        )
+        st.image(ev["face_box_rgb"], caption=box_cap, use_container_width=True)
+    with p_cols[2]:
+        st.image(ev["model_input_rgb"], caption="Processed Model Input (299×299)", use_container_width=True)
 
     st.markdown('<hr style="margin:.8rem 0 1rem">', unsafe_allow_html=True)
 
