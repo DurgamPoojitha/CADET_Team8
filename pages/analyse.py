@@ -259,12 +259,8 @@ def render():
     tab_video, tab_image = st.tabs(["Video", "Image"])
 
     with tab_image:
-        st.markdown('<p class="label-sc">Image analysis</p>', unsafe_allow_html=True)
-        st.info(
-            "**Coming soon.** Image-mode deepfake detection is under development "
-            "by a teammate and will be integrated here using the same result schema.",
-            icon=None,
-        )
+        from components.image_analyse import render as _render_image_analyse
+        _render_image_analyse()
 
     with tab_video:
         # ── Model selector ───────────────────────────────────────────────────
