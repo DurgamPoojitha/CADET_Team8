@@ -29,6 +29,8 @@ Team 8 · Amrita School of Engineering, Department of CSE
 | Python | 3.10 – 3.14 |
 | PyTorch | 2.15.0 (CPU) |
 | torchvision | 0.29.2 |
+| timm | 1.0.32 (Image XceptionNet backbone) |
+| facenet-pytorch | 2.6.0 (MTCNN face detector; auto Haar fallback) |
 | OpenCV | 4.14.0.94 |
 | Streamlit | 1.67.0 |
 | Pillow | 13.0.0 |
@@ -62,18 +64,19 @@ cadet_ar/
 ├── components/
 │   ├── video_method.py       ✅ Video Method page content
 │   ├── video_results.py      ✅ Video Results page content
-│   ├── image_method.py       ✅ Image tab — coming-soon panel (edit to fill in)
-│   └── image_results.py      ✅ Image tab — coming-soon panel (edit to fill in)
+│   ├── image_analyse.py      ✅ Image Analyse tab (CADET XceptionNet + Grad-CAM)
+│   ├── image_method.py       ✅ Image Method page content
+│   └── image_results.py      ✅ Image Results page content
 ├── pages/
-│   ├── analyse.py            ✅ Upload + live / cached analysis
+│   ├── analyse.py            ✅ Video & Image analysis
 │   ├── results.py            ✅ Two-tab Results page (Video / Image)
 │   ├── method.py             ✅ Two-tab Method page (Video / Image)
-│   └── about.py              ✅ Team, guide, institution
+│   └── about.py              ✅ Team, guide, Video & Image system details
 ├── models/
 │   ├── best_clean_model.pth  ⚠️  NOT in git — supply manually after cloning
 │   ├── best_fgsm_model.pth   ⚠️  NOT in git — supply manually after cloning
-│   ├── deploy_config.json    ✅ Thresholds and hyper-params
-│   └── results/              ✅ All benchmark data committed
+│   ├── deploy_config.json    ✅ Video thresholds and hyper-params
+│   └── results/              ✅ All Video benchmark data committed
 │       ├── acceptance_criteria.json
 │       ├── fgsm_v9_metrics.csv
 │       ├── fgsm_v9_per_method.csv
@@ -81,7 +84,21 @@ cadet_ar/
 │       ├── fgsm_v9_multiseed.csv
 │       ├── fgsm_v9_paired_comparison.csv
 │       ├── fgsm_v9_final_summary.md
-│       └── figures/          ✅ 19 training figures committed
+│       └── figures/          ✅ 19 Video training figures committed
+├── models_image/
+│   ├── image_cadet_82a4b8328654_20261210_0903_weights.pth  ⚠️  NOT in git — supply manually
+│   ├── deploy_config.json                                  ✅ Image CADET config
+│   ├── dataset_info.json                                   ✅ Split sizes & fingerprint
+│   ├── image_cadet_82a4b8328654_20261210_0903_training_info.json ✅ Training metadata
+│   └── results/                                            ✅ CADET_Test_v3 outputs
+│       ├── test_table_12rows.{csv,json}
+│       ├── test_metrics_by_condition.{csv,json}
+│       ├── test_summary.json
+│       ├── test_predictions.csv                            ⚠️  Large file — local/Kaggle
+│       └── figures/                                        ✅ Plots + Grad-CAM panels
+├── samples_image/
+│   ├── manifest.json         ✅ Held-out image sample manifest + cached CSV scores
+│   └── *.png                 ✅ 4 held-out Celeb-DF v2 test face crops (2 real, 2 fake)
 └── samples/
     ├── manifest.json         ✅ Ground-truth labels for sample clips
     ├── 0000.mp4              # Real sample clip
@@ -127,12 +144,16 @@ pip install -r requirements.txt
 > `models/results/` (all CSVs, JSONs and figures) and `models/deploy_config.json` are **already committed** in this branch — no manual action needed for them.  
 > Only the two large checkpoint files must be copied manually.
 
-After cloning, copy the two checkpoint files into `models/`:
+After cloning, copy the model checkpoint files:
 
 ```bash
-# Copy from wherever you have them (Kaggle output, shared drive, etc.)
+# Video checkpoints -> models/
 cp /path/to/best_clean_model.pth  cadet_ar/models/best_clean_model.pth
 cp /path/to/best_fgsm_model.pth   cadet_ar/models/best_fgsm_model.pth
+
+# Image CADET checkpoint -> models_image/
+cp /path/to/image_cadet_82a4b8328654_20261210_0903_weights.pth \
+   cadet_ar/models_image/image_cadet_82a4b8328654_20261210_0903_weights.pth
 ```
 
 The app will show a clear error on startup if either `.pth` file is missing.  
@@ -205,100 +226,30 @@ Measured on an Apple M-series CPU (single-threaded PyTorch, no GPU):
 
 ---
 
-## 9. Plugging in image\_inference.py
+## 9. Image Module (`image_inference.py` & Deployment)
 
-A teammate can add single-image deepfake detection by creating `cadet_ar/image_inference.py` and implementing:
+The Image module is fully integrated using the **CADET** (`legacy_xception`) checkpoint from `CADET_v5` / `CADET_Test_v3`:
 
-```python
-def analyze_image(path: str, model: str = "fgsm") -> dict:
-    """
-    Parameters
-    ----------
-    path  : absolute path to a JPEG/PNG image file
-    model : "fgsm" or "clean"
+- `image_inference.analyze_image(path, condition="clean", epsilon_255=0, skip_face_crop=False, sample_id=None, with_comparison=False)`:
+  - **Conditions:** `clean`, `compressed` (CSM-only), `adversarial` (FGSM-only), `car` (`FGSM → CSM`), across `ε ∈ {0, 1, 2, 4, 8, 16} / 255`.
+  - **Preprocessing:** `FaceCropper` (`MTCNN` with OpenCV Haar fallback, `320 × 320` crop, `margin = 1.3`, `BORDER_REFLECT_101`, centered-square fallback) followed by `299 × 299` resize and ImageNet normalization. Held-out test samples (`samples_image/`) skip redundant cropping (`skip_face_crop=True`).
+  - **Calibration & Explainability:** `sigmoid(logit / T)` (`T = 1.0125`) with validation-selected EER threshold (`0.5071`), plus Grad-CAM on the final `Conv2d` layer of `legacy_xception`.
 
-    Returns
-    -------
-    dict with EXACTLY this schema (all keys required):
-    {
-        "verdict":     str,    # "authentic" | "manipulated" | "inconclusive"
-        "probability": float,  # P(fake) in [0, 1]
-        "raw_logit":   float,  # pre-sigmoid logit
-        "threshold":   float,  # decision threshold used
-        "T":           float,  # temperature used
-        "stages": {
-            "face_detect":  float,   # ms
-            "forward_pass": float,   # ms
-            "gradcam":      float    # ms
-        },
-        "evidence": {
-            "crop_path":       str,    # path to face crop JPG
-            "face_box":        list,   # [x, y, w, h] or None
-            "used_fallback":   bool
-        },
-        "explain": {
-            "gradcam_path":    str    # path to Grad-CAM overlay JPG
-        },
-        "model": str               # "fgsm" | "clean"
-    }
-    """
+### Validation & Deployment Checklist
+
+```bash
+# Run Image parity + Video regression tests
+python validate_all.py
+python smoke_test.py
+
+# Launch Streamlit (compatible with Streamlit Community Cloud / HuggingFace Spaces / Docker)
+streamlit run app.py --server.port=8501 --server.headless=true
 ```
 
-The Analyse page will automatically detect and use `image_inference.py` when an image file (`.jpg`, `.jpeg`, `.png`) is uploaded.
-
----
-
-## 10. Filling in the Image tab (teammate guide)
-
-The Method and Results pages each have a **Video** tab (fully working) and an
-**Image** tab (coming-soon panel). Here is exactly what to do to replace the
-placeholder with real content.
-
-### Step 1 — Put result files in the right place
-
-```
-cadet_ar/
-└── models_image/
-    └── results/           ← create this directory
-        ├── *.csv / *.json ← your image-model metric files
-        └── figures/       ← your PNG figures
-```
-
-As soon as `models_image/results/` exists and contains at least one file,
-the coming-soon panel disappears automatically on the next app start.
-
-### Step 2 — Edit the two component files
-
-| File | What to edit |
-|---|---|
-| `components/image_method.py` | Replace the `render()` body with your image pipeline description, using the same `st.markdown` / `st.columns` calls as `components/video_method.py`. |
-| `components/image_results.py` | Replace the `render()` body with real tables, charts and figures, following the same patterns as `components/video_results.py`. Read all numbers from files in `models_image/results/` — do not hardcode. |
-
-Both files have a `_results_available()` guard at the top. Leave that guard in
-place so the coming-soon panel is shown automatically on machines that do not
-have the result files yet.
-
-### Step 3 — Implement analyze_image()
-
-`image_inference.py` (already in the repo) must expose:
-
-```python
-def analyze_image(path: str, model: str = "fgsm") -> dict:
-```
-
-The return dict **must use the same schema** as `analyze_video()`:
-
-```
-verdict, probability, raw_logit, threshold, T,
-stages, evidence, explain, stress, model
-```
-
-The Analyse page will call `analyze_image()` automatically when a `.jpg` /
-`.jpeg` / `.png` file is uploaded.
-
-> [!IMPORTANT]
-> Never invent numbers or model names in the Image tab. Everything shown must
-> come from real evaluation files in `models_image/results/`.
+For cloud deployment (Streamlit Community Cloud / Hugging Face Spaces / VM):
+- Point the app entrypoint to `cadet_ar/app.py` and install `cadet_ar/requirements.txt`.
+- Ensure the three `.pth` weight files (`models/best_clean_model.pth`, `models/best_fgsm_model.pth`, and `models_image/image_cadet_82a4b8328654_20261210_0903_weights.pth`) are uploaded/mounted or fetched on startup (since `.pth` files exceed standard git size limits).
+- Keep `models/results/` and `models_image/results/` alongside `app.py` for full Results and Method pages.
 
 ---
 
