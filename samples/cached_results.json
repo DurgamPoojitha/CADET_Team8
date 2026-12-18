@@ -1,0 +1,1114 @@
+{
+  "0000.mp4": {
+    "file": "0000.mp4",
+    "clip_name": "0000",
+    "ground_truth": "real",
+    "source_group": "FaceForensics++",
+    "models": {
+      "fgsm": {
+        "verdict": "authentic",
+        "probability": 0.0031828118953853846,
+        "raw_logit": -5.460566997528076,
+        "threshold": 0.5128605295965103,
+        "T": 0.9501922130584717,
+        "stages": [
+          {
+            "name": "ingest",
+            "ms": 0.019073486328125
+          },
+          {
+            "name": "frame_sampling",
+            "ms": 31.514883041381836
+          },
+          {
+            "name": "face_detection",
+            "ms": 71.14696502685547
+          },
+          {
+            "name": "crop_normalise",
+            "ms": 25.09284019470215
+          },
+          {
+            "name": "feature_extraction",
+            "ms": 11090.497970581055
+          },
+          {
+            "name": "temporal_model",
+            "ms": 1.1169910430908203
+          },
+          {
+            "name": "calibration",
+            "ms": 0.019073486328125
+          },
+          {
+            "name": "explainability",
+            "ms": 27809.199810028076
+          },
+          {
+            "name": "stress_test",
+            "ms": 58962.11910247803
+          }
+        ],
+        "evidence": {
+          "crop_paths": [
+            "samples/cache/0000/fgsm/crop_00.jpg",
+            "samples/cache/0000/fgsm/crop_01.jpg",
+            "samples/cache/0000/fgsm/crop_02.jpg",
+            "samples/cache/0000/fgsm/crop_03.jpg",
+            "samples/cache/0000/fgsm/crop_04.jpg",
+            "samples/cache/0000/fgsm/crop_05.jpg",
+            "samples/cache/0000/fgsm/crop_06.jpg",
+            "samples/cache/0000/fgsm/crop_07.jpg",
+            "samples/cache/0000/fgsm/crop_08.jpg",
+            "samples/cache/0000/fgsm/crop_09.jpg",
+            "samples/cache/0000/fgsm/crop_10.jpg",
+            "samples/cache/0000/fgsm/crop_11.jpg",
+            "samples/cache/0000/fgsm/crop_12.jpg",
+            "samples/cache/0000/fgsm/crop_13.jpg",
+            "samples/cache/0000/fgsm/crop_14.jpg",
+            "samples/cache/0000/fgsm/crop_15.jpg"
+          ],
+          "face_box_path": "samples/cache/0000/fgsm/face_box.jpg",
+          "frame_indices": [
+            0,
+            18,
+            37,
+            56,
+            75,
+            93,
+            112,
+            131,
+            150,
+            168,
+            187,
+            206,
+            225,
+            244,
+            262,
+            281
+          ],
+          "face_detect_rate": 1.0,
+          "used_fallback_crop": false,
+          "detected_box": [
+            43,
+            27,
+            278,
+            262
+          ],
+          "video_meta": {
+            "duration_s": 9.733333333333333,
+            "fps": 30.0,
+            "width": 288,
+            "height": 316,
+            "frame_count": 292
+          }
+        },
+        "explain": {
+          "gradcam_paths": [
+            "samples/cache/0000/fgsm/gradcam_00.jpg",
+            "samples/cache/0000/fgsm/gradcam_01.jpg",
+            "samples/cache/0000/fgsm/gradcam_02.jpg",
+            "samples/cache/0000/fgsm/gradcam_03.jpg",
+            "samples/cache/0000/fgsm/gradcam_04.jpg",
+            "samples/cache/0000/fgsm/gradcam_05.jpg"
+          ],
+          "cam_frame_indices": [
+            0,
+            3,
+            6,
+            9,
+            12,
+            15
+          ]
+        },
+        "stress": {
+          "eps": 0.00392156862745098,
+          "models": {
+            "clean": {
+              "clean_prob": 0.0021495791152119637,
+              "attacked_prob": 0.1901516169309616
+            },
+            "fgsm": {
+              "clean_prob": 0.0031828118953853846,
+              "attacked_prob": 0.8746442198753357
+            }
+          }
+        },
+        "model": {
+          "name": "FGSM-trained",
+          "version": "v9",
+          "trained_on": "FaceForensics++ C23 \u00b7 Celeb-DF \u00b7 UADFV"
+        }
+      },
+      "clean": {
+        "verdict": "authentic",
+        "probability": 0.0021495791152119637,
+        "raw_logit": -3.4000773429870605,
+        "threshold": 0.31563131551034246,
+        "T": 0.5537286400794983,
+        "stages": [
+          {
+            "name": "ingest",
+            "ms": 0.02002716064453125
+          },
+          {
+            "name": "frame_sampling",
+            "ms": 31.043052673339844
+          },
+          {
+            "name": "face_detection",
+            "ms": 18.290042877197266
+          },
+          {
+            "name": "crop_normalise",
+            "ms": 23.683786392211914
+          },
+          {
+            "name": "feature_extraction",
+            "ms": 9965.242862701416
+          },
+          {
+            "name": "temporal_model",
+            "ms": 0.9520053863525391
+          },
+          {
+            "name": "calibration",
+            "ms": 0.016927719116210938
+          },
+          {
+            "name": "explainability",
+            "ms": 25413.64288330078
+          },
+          {
+            "name": "stress_test",
+            "ms": 55443.9971446991
+          }
+        ],
+        "evidence": {
+          "crop_paths": [
+            "samples/cache/0000/clean/crop_00.jpg",
+            "samples/cache/0000/clean/crop_01.jpg",
+            "samples/cache/0000/clean/crop_02.jpg",
+            "samples/cache/0000/clean/crop_03.jpg",
+            "samples/cache/0000/clean/crop_04.jpg",
+            "samples/cache/0000/clean/crop_05.jpg",
+            "samples/cache/0000/clean/crop_06.jpg",
+            "samples/cache/0000/clean/crop_07.jpg",
+            "samples/cache/0000/clean/crop_08.jpg",
+            "samples/cache/0000/clean/crop_09.jpg",
+            "samples/cache/0000/clean/crop_10.jpg",
+            "samples/cache/0000/clean/crop_11.jpg",
+            "samples/cache/0000/clean/crop_12.jpg",
+            "samples/cache/0000/clean/crop_13.jpg",
+            "samples/cache/0000/clean/crop_14.jpg",
+            "samples/cache/0000/clean/crop_15.jpg"
+          ],
+          "face_box_path": "samples/cache/0000/clean/face_box.jpg",
+          "frame_indices": [
+            0,
+            18,
+            37,
+            56,
+            75,
+            93,
+            112,
+            131,
+            150,
+            168,
+            187,
+            206,
+            225,
+            244,
+            262,
+            281
+          ],
+          "face_detect_rate": 1.0,
+          "used_fallback_crop": false,
+          "detected_box": [
+            43,
+            27,
+            278,
+            262
+          ],
+          "video_meta": {
+            "duration_s": 9.733333333333333,
+            "fps": 30.0,
+            "width": 288,
+            "height": 316,
+            "frame_count": 292
+          }
+        },
+        "explain": {
+          "gradcam_paths": [
+            "samples/cache/0000/clean/gradcam_00.jpg",
+            "samples/cache/0000/clean/gradcam_01.jpg",
+            "samples/cache/0000/clean/gradcam_02.jpg",
+            "samples/cache/0000/clean/gradcam_03.jpg",
+            "samples/cache/0000/clean/gradcam_04.jpg",
+            "samples/cache/0000/clean/gradcam_05.jpg"
+          ],
+          "cam_frame_indices": [
+            0,
+            3,
+            6,
+            9,
+            12,
+            15
+          ]
+        },
+        "stress": {
+          "eps": 0.00392156862745098,
+          "models": {
+            "clean": {
+              "clean_prob": 0.0021495791152119637,
+              "attacked_prob": 0.998254120349884
+            },
+            "fgsm": {
+              "clean_prob": 0.0031828118953853846,
+              "attacked_prob": 0.009110214188694954
+            }
+          }
+        },
+        "model": {
+          "name": "Clean-trained",
+          "version": "v9",
+          "trained_on": "FaceForensics++ C23 \u00b7 Celeb-DF \u00b7 UADFV"
+        }
+      }
+    }
+  },
+  "0000_fake.mp4": {
+    "file": "0000_fake.mp4",
+    "clip_name": "0000_fake",
+    "ground_truth": "fake",
+    "source_group": "FaceForensics++",
+    "models": {
+      "fgsm": {
+        "verdict": "manipulated",
+        "probability": 0.992558479309082,
+        "raw_logit": 4.649495601654053,
+        "threshold": 0.5128605295965103,
+        "T": 0.9501922130584717,
+        "stages": [
+          {
+            "name": "ingest",
+            "ms": 0.02002716064453125
+          },
+          {
+            "name": "frame_sampling",
+            "ms": 18.66316795349121
+          },
+          {
+            "name": "face_detection",
+            "ms": 17.871856689453125
+          },
+          {
+            "name": "crop_normalise",
+            "ms": 23.251056671142578
+          },
+          {
+            "name": "feature_extraction",
+            "ms": 9977.975845336914
+          },
+          {
+            "name": "temporal_model",
+            "ms": 0.9927749633789062
+          },
+          {
+            "name": "calibration",
+            "ms": 0.0171661376953125
+          },
+          {
+            "name": "explainability",
+            "ms": 25570.05476951599
+          },
+          {
+            "name": "stress_test",
+            "ms": 56976.29904747009
+          }
+        ],
+        "evidence": {
+          "crop_paths": [
+            "samples/cache/0000_fake/fgsm/crop_00.jpg",
+            "samples/cache/0000_fake/fgsm/crop_01.jpg",
+            "samples/cache/0000_fake/fgsm/crop_02.jpg",
+            "samples/cache/0000_fake/fgsm/crop_03.jpg",
+            "samples/cache/0000_fake/fgsm/crop_04.jpg",
+            "samples/cache/0000_fake/fgsm/crop_05.jpg",
+            "samples/cache/0000_fake/fgsm/crop_06.jpg",
+            "samples/cache/0000_fake/fgsm/crop_07.jpg",
+            "samples/cache/0000_fake/fgsm/crop_08.jpg",
+            "samples/cache/0000_fake/fgsm/crop_09.jpg",
+            "samples/cache/0000_fake/fgsm/crop_10.jpg",
+            "samples/cache/0000_fake/fgsm/crop_11.jpg",
+            "samples/cache/0000_fake/fgsm/crop_12.jpg",
+            "samples/cache/0000_fake/fgsm/crop_13.jpg",
+            "samples/cache/0000_fake/fgsm/crop_14.jpg",
+            "samples/cache/0000_fake/fgsm/crop_15.jpg"
+          ],
+          "face_box_path": "samples/cache/0000_fake/fgsm/face_box.jpg",
+          "frame_indices": [
+            0,
+            18,
+            37,
+            56,
+            75,
+            93,
+            112,
+            131,
+            150,
+            168,
+            187,
+            206,
+            225,
+            244,
+            262,
+            281
+          ],
+          "face_detect_rate": 1.0,
+          "used_fallback_crop": false,
+          "detected_box": [
+            52,
+            32,
+            267,
+            247
+          ],
+          "video_meta": {
+            "duration_s": 9.733333333333333,
+            "fps": 30.0,
+            "width": 288,
+            "height": 316,
+            "frame_count": 292
+          }
+        },
+        "explain": {
+          "gradcam_paths": [
+            "samples/cache/0000_fake/fgsm/gradcam_00.jpg",
+            "samples/cache/0000_fake/fgsm/gradcam_01.jpg",
+            "samples/cache/0000_fake/fgsm/gradcam_02.jpg",
+            "samples/cache/0000_fake/fgsm/gradcam_03.jpg",
+            "samples/cache/0000_fake/fgsm/gradcam_04.jpg",
+            "samples/cache/0000_fake/fgsm/gradcam_05.jpg"
+          ],
+          "cam_frame_indices": [
+            0,
+            3,
+            6,
+            9,
+            12,
+            15
+          ]
+        },
+        "stress": {
+          "eps": 0.00392156862745098,
+          "models": {
+            "clean": {
+              "clean_prob": 0.9967824220657349,
+              "attacked_prob": 0.0029795223381370306
+            },
+            "fgsm": {
+              "clean_prob": 0.992558479309082,
+              "attacked_prob": 0.9950399994850159
+            }
+          }
+        },
+        "model": {
+          "name": "FGSM-trained",
+          "version": "v9",
+          "trained_on": "FaceForensics++ C23 \u00b7 Celeb-DF \u00b7 UADFV"
+        }
+      },
+      "clean": {
+        "verdict": "manipulated",
+        "probability": 0.9967824220657349,
+        "raw_logit": 3.176140785217285,
+        "threshold": 0.31563131551034246,
+        "T": 0.5537286400794983,
+        "stages": [
+          {
+            "name": "ingest",
+            "ms": 0.016927719116210938
+          },
+          {
+            "name": "frame_sampling",
+            "ms": 18.19324493408203
+          },
+          {
+            "name": "face_detection",
+            "ms": 17.857074737548828
+          },
+          {
+            "name": "crop_normalise",
+            "ms": 23.107051849365234
+          },
+          {
+            "name": "feature_extraction",
+            "ms": 10164.24298286438
+          },
+          {
+            "name": "temporal_model",
+            "ms": 0.9338855743408203
+          },
+          {
+            "name": "calibration",
+            "ms": 0.019788742065429688
+          },
+          {
+            "name": "explainability",
+            "ms": 25830.4922580719
+          },
+          {
+            "name": "stress_test",
+            "ms": 55556.29014968872
+          }
+        ],
+        "evidence": {
+          "crop_paths": [
+            "samples/cache/0000_fake/clean/crop_00.jpg",
+            "samples/cache/0000_fake/clean/crop_01.jpg",
+            "samples/cache/0000_fake/clean/crop_02.jpg",
+            "samples/cache/0000_fake/clean/crop_03.jpg",
+            "samples/cache/0000_fake/clean/crop_04.jpg",
+            "samples/cache/0000_fake/clean/crop_05.jpg",
+            "samples/cache/0000_fake/clean/crop_06.jpg",
+            "samples/cache/0000_fake/clean/crop_07.jpg",
+            "samples/cache/0000_fake/clean/crop_08.jpg",
+            "samples/cache/0000_fake/clean/crop_09.jpg",
+            "samples/cache/0000_fake/clean/crop_10.jpg",
+            "samples/cache/0000_fake/clean/crop_11.jpg",
+            "samples/cache/0000_fake/clean/crop_12.jpg",
+            "samples/cache/0000_fake/clean/crop_13.jpg",
+            "samples/cache/0000_fake/clean/crop_14.jpg",
+            "samples/cache/0000_fake/clean/crop_15.jpg"
+          ],
+          "face_box_path": "samples/cache/0000_fake/clean/face_box.jpg",
+          "frame_indices": [
+            0,
+            18,
+            37,
+            56,
+            75,
+            93,
+            112,
+            131,
+            150,
+            168,
+            187,
+            206,
+            225,
+            244,
+            262,
+            281
+          ],
+          "face_detect_rate": 1.0,
+          "used_fallback_crop": false,
+          "detected_box": [
+            52,
+            32,
+            267,
+            247
+          ],
+          "video_meta": {
+            "duration_s": 9.733333333333333,
+            "fps": 30.0,
+            "width": 288,
+            "height": 316,
+            "frame_count": 292
+          }
+        },
+        "explain": {
+          "gradcam_paths": [
+            "samples/cache/0000_fake/clean/gradcam_00.jpg",
+            "samples/cache/0000_fake/clean/gradcam_01.jpg",
+            "samples/cache/0000_fake/clean/gradcam_02.jpg",
+            "samples/cache/0000_fake/clean/gradcam_03.jpg",
+            "samples/cache/0000_fake/clean/gradcam_04.jpg",
+            "samples/cache/0000_fake/clean/gradcam_05.jpg"
+          ],
+          "cam_frame_indices": [
+            0,
+            3,
+            6,
+            9,
+            12,
+            15
+          ]
+        },
+        "stress": {
+          "eps": 0.00392156862745098,
+          "models": {
+            "clean": {
+              "clean_prob": 0.9967824220657349,
+              "attacked_prob": 0.0023915625642985106
+            },
+            "fgsm": {
+              "clean_prob": 0.992558479309082,
+              "attacked_prob": 0.993648111820221
+            }
+          }
+        },
+        "model": {
+          "name": "Clean-trained",
+          "version": "v9",
+          "trained_on": "FaceForensics++ C23 \u00b7 Celeb-DF \u00b7 UADFV"
+        }
+      }
+    }
+  },
+  "0013.mp4": {
+    "file": "0013.mp4",
+    "clip_name": "0013",
+    "ground_truth": "real",
+    "source_group": "FaceForensics++",
+    "models": {
+      "fgsm": {
+        "verdict": "authentic",
+        "probability": 0.0017788901459425688,
+        "raw_logit": -6.014702796936035,
+        "threshold": 0.5128605295965103,
+        "T": 0.9501922130584717,
+        "stages": [
+          {
+            "name": "ingest",
+            "ms": 0.0209808349609375
+          },
+          {
+            "name": "frame_sampling",
+            "ms": 52.72984504699707
+          },
+          {
+            "name": "face_detection",
+            "ms": 29.24799919128418
+          },
+          {
+            "name": "crop_normalise",
+            "ms": 52.51288414001465
+          },
+          {
+            "name": "feature_extraction",
+            "ms": 10002.13885307312
+          },
+          {
+            "name": "temporal_model",
+            "ms": 0.9448528289794922
+          },
+          {
+            "name": "calibration",
+            "ms": 0.019073486328125
+          },
+          {
+            "name": "explainability",
+            "ms": 26260.637044906616
+          },
+          {
+            "name": "stress_test",
+            "ms": 56415.892124176025
+          }
+        ],
+        "evidence": {
+          "crop_paths": [
+            "samples/cache/0013/fgsm/crop_00.jpg",
+            "samples/cache/0013/fgsm/crop_01.jpg",
+            "samples/cache/0013/fgsm/crop_02.jpg",
+            "samples/cache/0013/fgsm/crop_03.jpg",
+            "samples/cache/0013/fgsm/crop_04.jpg",
+            "samples/cache/0013/fgsm/crop_05.jpg",
+            "samples/cache/0013/fgsm/crop_06.jpg",
+            "samples/cache/0013/fgsm/crop_07.jpg",
+            "samples/cache/0013/fgsm/crop_08.jpg",
+            "samples/cache/0013/fgsm/crop_09.jpg",
+            "samples/cache/0013/fgsm/crop_10.jpg",
+            "samples/cache/0013/fgsm/crop_11.jpg",
+            "samples/cache/0013/fgsm/crop_12.jpg",
+            "samples/cache/0013/fgsm/crop_13.jpg",
+            "samples/cache/0013/fgsm/crop_14.jpg",
+            "samples/cache/0013/fgsm/crop_15.jpg"
+          ],
+          "face_box_path": "samples/cache/0013/fgsm/face_box.jpg",
+          "frame_indices": [
+            0,
+            24,
+            48,
+            72,
+            96,
+            120,
+            144,
+            168,
+            192,
+            216,
+            240,
+            264,
+            288,
+            312,
+            336,
+            360
+          ],
+          "face_detect_rate": 1.0,
+          "used_fallback_crop": false,
+          "detected_box": [
+            34,
+            94,
+            325,
+            385
+          ],
+          "video_meta": {
+            "duration_s": 12.466666666666667,
+            "fps": 30.0,
+            "width": 410,
+            "height": 432,
+            "frame_count": 374
+          }
+        },
+        "explain": {
+          "gradcam_paths": [
+            "samples/cache/0013/fgsm/gradcam_00.jpg",
+            "samples/cache/0013/fgsm/gradcam_01.jpg",
+            "samples/cache/0013/fgsm/gradcam_02.jpg",
+            "samples/cache/0013/fgsm/gradcam_03.jpg",
+            "samples/cache/0013/fgsm/gradcam_04.jpg",
+            "samples/cache/0013/fgsm/gradcam_05.jpg"
+          ],
+          "cam_frame_indices": [
+            0,
+            3,
+            6,
+            9,
+            12,
+            15
+          ]
+        },
+        "stress": {
+          "eps": 0.00392156862745098,
+          "models": {
+            "clean": {
+              "clean_prob": 0.0017292547272518277,
+              "attacked_prob": 0.19917705655097961
+            },
+            "fgsm": {
+              "clean_prob": 0.0017788901459425688,
+              "attacked_prob": 0.01225263811647892
+            }
+          }
+        },
+        "model": {
+          "name": "FGSM-trained",
+          "version": "v9",
+          "trained_on": "FaceForensics++ C23 \u00b7 Celeb-DF \u00b7 UADFV"
+        }
+      },
+      "clean": {
+        "verdict": "authentic",
+        "probability": 0.0017292547272518277,
+        "raw_logit": -3.52079176902771,
+        "threshold": 0.31563131551034246,
+        "T": 0.5537286400794983,
+        "stages": [
+          {
+            "name": "ingest",
+            "ms": 0.0171661376953125
+          },
+          {
+            "name": "frame_sampling",
+            "ms": 52.109718322753906
+          },
+          {
+            "name": "face_detection",
+            "ms": 26.379108428955078
+          },
+          {
+            "name": "crop_normalise",
+            "ms": 52.63805389404297
+          },
+          {
+            "name": "feature_extraction",
+            "ms": 10090.927124023438
+          },
+          {
+            "name": "temporal_model",
+            "ms": 0.9808540344238281
+          },
+          {
+            "name": "calibration",
+            "ms": 0.017881393432617188
+          },
+          {
+            "name": "explainability",
+            "ms": 26020.42293548584
+          },
+          {
+            "name": "stress_test",
+            "ms": 56499.00507926941
+          }
+        ],
+        "evidence": {
+          "crop_paths": [
+            "samples/cache/0013/clean/crop_00.jpg",
+            "samples/cache/0013/clean/crop_01.jpg",
+            "samples/cache/0013/clean/crop_02.jpg",
+            "samples/cache/0013/clean/crop_03.jpg",
+            "samples/cache/0013/clean/crop_04.jpg",
+            "samples/cache/0013/clean/crop_05.jpg",
+            "samples/cache/0013/clean/crop_06.jpg",
+            "samples/cache/0013/clean/crop_07.jpg",
+            "samples/cache/0013/clean/crop_08.jpg",
+            "samples/cache/0013/clean/crop_09.jpg",
+            "samples/cache/0013/clean/crop_10.jpg",
+            "samples/cache/0013/clean/crop_11.jpg",
+            "samples/cache/0013/clean/crop_12.jpg",
+            "samples/cache/0013/clean/crop_13.jpg",
+            "samples/cache/0013/clean/crop_14.jpg",
+            "samples/cache/0013/clean/crop_15.jpg"
+          ],
+          "face_box_path": "samples/cache/0013/clean/face_box.jpg",
+          "frame_indices": [
+            0,
+            24,
+            48,
+            72,
+            96,
+            120,
+            144,
+            168,
+            192,
+            216,
+            240,
+            264,
+            288,
+            312,
+            336,
+            360
+          ],
+          "face_detect_rate": 1.0,
+          "used_fallback_crop": false,
+          "detected_box": [
+            34,
+            94,
+            325,
+            385
+          ],
+          "video_meta": {
+            "duration_s": 12.466666666666667,
+            "fps": 30.0,
+            "width": 410,
+            "height": 432,
+            "frame_count": 374
+          }
+        },
+        "explain": {
+          "gradcam_paths": [
+            "samples/cache/0013/clean/gradcam_00.jpg",
+            "samples/cache/0013/clean/gradcam_01.jpg",
+            "samples/cache/0013/clean/gradcam_02.jpg",
+            "samples/cache/0013/clean/gradcam_03.jpg",
+            "samples/cache/0013/clean/gradcam_04.jpg",
+            "samples/cache/0013/clean/gradcam_05.jpg"
+          ],
+          "cam_frame_indices": [
+            0,
+            3,
+            6,
+            9,
+            12,
+            15
+          ]
+        },
+        "stress": {
+          "eps": 0.00392156862745098,
+          "models": {
+            "clean": {
+              "clean_prob": 0.0017292547272518277,
+              "attacked_prob": 0.9987221360206604
+            },
+            "fgsm": {
+              "clean_prob": 0.0017788901459425688,
+              "attacked_prob": 0.06621941179037094
+            }
+          }
+        },
+        "model": {
+          "name": "Clean-trained",
+          "version": "v9",
+          "trained_on": "FaceForensics++ C23 \u00b7 Celeb-DF \u00b7 UADFV"
+        }
+      }
+    }
+  },
+  "0013_fake.mp4": {
+    "file": "0013_fake.mp4",
+    "clip_name": "0013_fake",
+    "ground_truth": "fake",
+    "source_group": "FaceForensics++",
+    "models": {
+      "fgsm": {
+        "verdict": "authentic",
+        "probability": 0.025251900777220726,
+        "raw_logit": -3.471315860748291,
+        "threshold": 0.5128605295965103,
+        "T": 0.9501922130584717,
+        "stages": [
+          {
+            "name": "ingest",
+            "ms": 0.02002716064453125
+          },
+          {
+            "name": "frame_sampling",
+            "ms": 30.813932418823242
+          },
+          {
+            "name": "face_detection",
+            "ms": 26.281118392944336
+          },
+          {
+            "name": "crop_normalise",
+            "ms": 50.41003227233887
+          },
+          {
+            "name": "feature_extraction",
+            "ms": 10150.222301483154
+          },
+          {
+            "name": "temporal_model",
+            "ms": 0.9779930114746094
+          },
+          {
+            "name": "calibration",
+            "ms": 0.015735626220703125
+          },
+          {
+            "name": "explainability",
+            "ms": 26058.967113494873
+          },
+          {
+            "name": "stress_test",
+            "ms": 56500.8761882782
+          }
+        ],
+        "evidence": {
+          "crop_paths": [
+            "samples/cache/0013_fake/fgsm/crop_00.jpg",
+            "samples/cache/0013_fake/fgsm/crop_01.jpg",
+            "samples/cache/0013_fake/fgsm/crop_02.jpg",
+            "samples/cache/0013_fake/fgsm/crop_03.jpg",
+            "samples/cache/0013_fake/fgsm/crop_04.jpg",
+            "samples/cache/0013_fake/fgsm/crop_05.jpg",
+            "samples/cache/0013_fake/fgsm/crop_06.jpg",
+            "samples/cache/0013_fake/fgsm/crop_07.jpg",
+            "samples/cache/0013_fake/fgsm/crop_08.jpg",
+            "samples/cache/0013_fake/fgsm/crop_09.jpg",
+            "samples/cache/0013_fake/fgsm/crop_10.jpg",
+            "samples/cache/0013_fake/fgsm/crop_11.jpg",
+            "samples/cache/0013_fake/fgsm/crop_12.jpg",
+            "samples/cache/0013_fake/fgsm/crop_13.jpg",
+            "samples/cache/0013_fake/fgsm/crop_14.jpg",
+            "samples/cache/0013_fake/fgsm/crop_15.jpg"
+          ],
+          "face_box_path": "samples/cache/0013_fake/fgsm/face_box.jpg",
+          "frame_indices": [
+            0,
+            24,
+            48,
+            72,
+            96,
+            120,
+            144,
+            168,
+            192,
+            216,
+            240,
+            264,
+            288,
+            312,
+            336,
+            360
+          ],
+          "face_detect_rate": 1.0,
+          "used_fallback_crop": false,
+          "detected_box": [
+            40,
+            98,
+            323,
+            381
+          ],
+          "video_meta": {
+            "duration_s": 12.466666666666667,
+            "fps": 30.0,
+            "width": 410,
+            "height": 432,
+            "frame_count": 374
+          }
+        },
+        "explain": {
+          "gradcam_paths": [
+            "samples/cache/0013_fake/fgsm/gradcam_00.jpg",
+            "samples/cache/0013_fake/fgsm/gradcam_01.jpg",
+            "samples/cache/0013_fake/fgsm/gradcam_02.jpg",
+            "samples/cache/0013_fake/fgsm/gradcam_03.jpg",
+            "samples/cache/0013_fake/fgsm/gradcam_04.jpg",
+            "samples/cache/0013_fake/fgsm/gradcam_05.jpg"
+          ],
+          "cam_frame_indices": [
+            0,
+            3,
+            6,
+            9,
+            12,
+            15
+          ]
+        },
+        "stress": {
+          "eps": 0.00392156862745098,
+          "models": {
+            "clean": {
+              "clean_prob": 0.3778095543384552,
+              "attacked_prob": 0.9987908005714417
+            },
+            "fgsm": {
+              "clean_prob": 0.025251900777220726,
+              "attacked_prob": 0.02456342987716198
+            }
+          }
+        },
+        "model": {
+          "name": "FGSM-trained",
+          "version": "v9",
+          "trained_on": "FaceForensics++ C23 \u00b7 Celeb-DF \u00b7 UADFV"
+        }
+      },
+      "clean": {
+        "verdict": "inconclusive",
+        "probability": 0.3778095543384552,
+        "raw_logit": -0.2762308418750763,
+        "threshold": 0.31563131551034246,
+        "T": 0.5537286400794983,
+        "stages": [
+          {
+            "name": "ingest",
+            "ms": 0.0171661376953125
+          },
+          {
+            "name": "frame_sampling",
+            "ms": 29.413700103759766
+          },
+          {
+            "name": "face_detection",
+            "ms": 26.086091995239258
+          },
+          {
+            "name": "crop_normalise",
+            "ms": 50.28271675109863
+          },
+          {
+            "name": "feature_extraction",
+            "ms": 10206.385135650635
+          },
+          {
+            "name": "temporal_model",
+            "ms": 0.9450912475585938
+          },
+          {
+            "name": "calibration",
+            "ms": 0.015974044799804688
+          },
+          {
+            "name": "explainability",
+            "ms": 26065.611839294434
+          },
+          {
+            "name": "stress_test",
+            "ms": 45616.10794067383
+          }
+        ],
+        "evidence": {
+          "crop_paths": [
+            "samples/cache/0013_fake/clean/crop_00.jpg",
+            "samples/cache/0013_fake/clean/crop_01.jpg",
+            "samples/cache/0013_fake/clean/crop_02.jpg",
+            "samples/cache/0013_fake/clean/crop_03.jpg",
+            "samples/cache/0013_fake/clean/crop_04.jpg",
+            "samples/cache/0013_fake/clean/crop_05.jpg",
+            "samples/cache/0013_fake/clean/crop_06.jpg",
+            "samples/cache/0013_fake/clean/crop_07.jpg",
+            "samples/cache/0013_fake/clean/crop_08.jpg",
+            "samples/cache/0013_fake/clean/crop_09.jpg",
+            "samples/cache/0013_fake/clean/crop_10.jpg",
+            "samples/cache/0013_fake/clean/crop_11.jpg",
+            "samples/cache/0013_fake/clean/crop_12.jpg",
+            "samples/cache/0013_fake/clean/crop_13.jpg",
+            "samples/cache/0013_fake/clean/crop_14.jpg",
+            "samples/cache/0013_fake/clean/crop_15.jpg"
+          ],
+          "face_box_path": "samples/cache/0013_fake/clean/face_box.jpg",
+          "frame_indices": [
+            0,
+            24,
+            48,
+            72,
+            96,
+            120,
+            144,
+            168,
+            192,
+            216,
+            240,
+            264,
+            288,
+            312,
+            336,
+            360
+          ],
+          "face_detect_rate": 1.0,
+          "used_fallback_crop": false,
+          "detected_box": [
+            40,
+            98,
+            323,
+            381
+          ],
+          "video_meta": {
+            "duration_s": 12.466666666666667,
+            "fps": 30.0,
+            "width": 410,
+            "height": 432,
+            "frame_count": 374
+          }
+        },
+        "explain": {
+          "gradcam_paths": [
+            "samples/cache/0013_fake/clean/gradcam_00.jpg",
+            "samples/cache/0013_fake/clean/gradcam_01.jpg",
+            "samples/cache/0013_fake/clean/gradcam_02.jpg",
+            "samples/cache/0013_fake/clean/gradcam_03.jpg",
+            "samples/cache/0013_fake/clean/gradcam_04.jpg",
+            "samples/cache/0013_fake/clean/gradcam_05.jpg"
+          ],
+          "cam_frame_indices": [
+            0,
+            3,
+            6,
+            9,
+            12,
+            15
+          ]
+        },
+        "stress": {
+          "eps": 0.00392156862745098,
+          "models": {
+            "clean": {
+              "clean_prob": 0.3778095543384552,
+              "attacked_prob": 0.998761773109436
+            },
+            "fgsm": {
+              "clean_prob": 0.025251900777220726,
+              "attacked_prob": 0.20342998206615448
+            }
+          }
+        },
+        "model": {
+          "name": "Clean-trained",
+          "version": "v9",
+          "trained_on": "FaceForensics++ C23 \u00b7 Celeb-DF \u00b7 UADFV"
+        }
+      }
+    }
+  }
+}
