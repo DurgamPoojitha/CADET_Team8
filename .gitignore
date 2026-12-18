@@ -11,10 +11,17 @@ kaggle_env/
 
 # Model checkpoints (too large for git — supply manually after cloning)
 models/*.pth
+models_image/*.pth
+models_image/results/test_predictions.csv
 
 # Keep results data and config tracked
 !models/results/
 !models/deploy_config.json
+!models_image/deploy_config.json
+!models_image/dataset_info.json
+!models_image/*_training_info.json
+!models_image/results/
+!samples_image/
 
 # Generated sample cache (images, re-run make_samples.py to regenerate)
 samples/cache/
