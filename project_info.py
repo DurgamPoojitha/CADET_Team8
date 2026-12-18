@@ -30,3 +30,7 @@ VIDEO_RESULTS_DIR = "models/results"
 # When this directory exists and contains files, the Image tabs on Method
 # and Results pages switch from the coming-soon panel to real content.
 IMAGE_RESULTS_DIR = "models_image/results"
+IMAGE_MODELS_DIR = "models_image"
+IMAGE_SAMPLES_DIR = "samples_image"
+IMAGE_CHECKPOINT_FILE = "image_cadet_82a4b8328654_20261210_0903_weights.pth"
+IMAGE_RUN_ID = "image_cadet_82a4b8328654_20261210_0903"
