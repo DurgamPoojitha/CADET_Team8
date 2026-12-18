@@ -231,9 +231,9 @@ Measured on an Apple M-series CPU (no GPU):
 ## 10. Deployment checklist
 
 For hosting platforms (Streamlit Community Cloud, Hugging Face Spaces, VM, or Docker):
-1. Set entrypoint to `cadet_ar/app.py` and install dependencies from `cadet_ar/requirements.txt`.
+1. Deploy from the `cadet-ar-app` branch, set the main file / entrypoint to `app.py` (at the repository root), and install dependencies from `requirements.txt`.
 2. Verify Python `>= 3.10` and `opencv-python==4.14.0.94`.
-3. Clone `cadet-ar-app` directly — all checkpoints (`models/*.pth`, `models_image/*.pth`), `models/results/`, `models_image/results/`, `samples/`, and `samples_image/` are included in the branch.
+3. No extra file uploads are needed — all checkpoints (`models/*.pth`, `models_image/*.pth`), `models/results/`, `models_image/results/`, `samples/`, and `samples_image/` are included in `cadet-ar-app` (`test_predictions.csv` is excluded and not needed at runtime).
 
 ---
 
