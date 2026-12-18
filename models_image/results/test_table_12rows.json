@@ -1,0 +1,134 @@
+[
+  {
+    "epsilon_255": 0,
+    "compression": false,
+    "adversarial": false,
+    "condition": "clean",
+    "accuracy": 0.9507783449927523,
+    "precision": 0.9698482559285292,
+    "recall_tpr": 0.9304846536837461,
+    "f1": 0.949758764876166,
+    "roc_auc": 0.9889307383856961
+  },
+  {
+    "epsilon_255": 1,
+    "compression": false,
+    "adversarial": true,
+    "condition": "adversarial",
+    "accuracy": 0.8696035797567278,
+    "precision": 0.8604265257206072,
+    "recall_tpr": 0.8823344047393963,
+    "f1": 0.8712427655734645,
+    "roc_auc": 0.9323524219763238
+  },
+  {
+    "epsilon_255": 2,
+    "compression": false,
+    "adversarial": true,
+    "condition": "adversarial",
+    "accuracy": 0.8771034221970126,
+    "precision": 0.8649588289112534,
+    "recall_tpr": 0.8937417281149556,
+    "f1": 0.879114748000744,
+    "roc_auc": 0.9381121664623089
+  },
+  {
+    "epsilon_255": 4,
+    "compression": false,
+    "adversarial": true,
+    "condition": "adversarial",
+    "accuracy": 0.8800970567845213,
+    "precision": 0.8744102309411472,
+    "recall_tpr": 0.8876914350538854,
+    "f1": 0.8810007818608288,
+    "roc_auc": 0.9394964636577411
+  },
+  {
+    "epsilon_255": 8,
+    "compression": false,
+    "adversarial": true,
+    "condition": "adversarial",
+    "accuracy": 0.8621667612024957,
+    "precision": 0.8595382594006131,
+    "recall_tpr": 0.8658221465935589,
+    "f1": 0.862668759811617,
+    "roc_auc": 0.928284545310625
+  },
+  {
+    "epsilon_255": 16,
+    "compression": false,
+    "adversarial": true,
+    "condition": "adversarial",
+    "accuracy": 0.7817482825991051,
+    "precision": 0.787621437302966,
+    "recall_tpr": 0.7715384130585492,
+    "f1": 0.7794969754855142,
+    "roc_auc": 0.8515597462487631
+  },
+  {
+    "epsilon_255": 0,
+    "compression": true,
+    "adversarial": false,
+    "condition": "compressed",
+    "accuracy": 0.9198966408268734,
+    "precision": 0.9326017791052529,
+    "recall_tpr": 0.9052120753765677,
+    "f1": 0.9187028271715492,
+    "roc_auc": 0.9749573812241146
+  },
+  {
+    "epsilon_255": 1,
+    "compression": true,
+    "adversarial": true,
+    "condition": "car",
+    "accuracy": 0.7362135249259469,
+    "precision": 0.7346019028542814,
+    "recall_tpr": 0.7396483267158253,
+    "f1": 0.737116477718808,
+    "roc_auc": 0.8247740088048107
+  },
+  {
+    "epsilon_255": 2,
+    "compression": true,
+    "adversarial": true,
+    "condition": "car",
+    "accuracy": 0.6984307052372849,
+    "precision": 0.6987062164720732,
+    "recall_tpr": 0.697737442490704,
+    "f1": 0.6982214934409687,
+    "roc_auc": 0.774664158691754
+  },
+  {
+    "epsilon_255": 4,
+    "compression": true,
+    "adversarial": true,
+    "condition": "car",
+    "accuracy": 0.7983550765740216,
+    "precision": 0.7956901936289819,
+    "recall_tpr": 0.8028612844267977,
+    "f1": 0.799259654296201,
+    "roc_auc": 0.8745043333419962
+  },
+  {
+    "epsilon_255": 8,
+    "compression": true,
+    "adversarial": true,
+    "condition": "car",
+    "accuracy": 0.8238797504254113,
+    "precision": 0.8268252353090817,
+    "recall_tpr": 0.8193735425726351,
+    "f1": 0.8230825235035295,
+    "roc_auc": 0.8964177587798118
+  },
+  {
+    "epsilon_255": 16,
+    "compression": true,
+    "adversarial": true,
+    "condition": "car",
+    "accuracy": 0.7912964013361063,
+    "precision": 0.786085664768507,
+    "recall_tpr": 0.800403352870738,
+    "f1": 0.7931799019454767,
+    "roc_auc": 0.8614994754027091
+  }
+]

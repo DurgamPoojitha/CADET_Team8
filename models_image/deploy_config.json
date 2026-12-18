@@ -1,0 +1,34 @@
+{
+  "architecture": "xception",
+  "backbone_name": "legacy_xception",
+  "checkpoint_file": "image_cadet_82a4b8328654_20261210_0903_weights.pth",
+  "class_to_label": {
+    "fake": 1,
+    "real": 0
+  },
+  "face_crop_size": 320,
+  "face_margin": 1.3,
+  "head_options": {
+    "head_dropout": 0.3,
+    "head_hidden_size": 512
+  },
+  "img_size": 299,
+  "modality": "image",
+  "normalization_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalization_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "num_logits": 1,
+  "run_id": "image_cadet_82a4b8328654_20261210_0903",
+  "temperature": 1.0125156661194035,
+  "threshold_policy": "val_selected",
+  "threshold_reference": "car",
+  "val_selected_threshold": 0.5070875107053499,
+  "variant": "cadet"
+}
