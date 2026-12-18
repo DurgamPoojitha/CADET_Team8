@@ -47,8 +47,7 @@ Team 8 · Amrita School of Engineering, Department of CSE
 ## 2. Project layout
 
 > [!IMPORTANT]
-> **Already included in `cadet-ar-app`:** all application code, UI components, Video & Image configs, Video & Image `results/` metrics and figures, Video sample clips + cached overlays (`samples/`), and Image held-out test samples (`samples_image/`).  
-> **Must be supplied manually after cloning:** only the three `.pth` checkpoint files (excluded from git due to file size). See [§ 4](#4-required-model-checkpoints).
+> **Everything required to run the website is already committed in `cadet-ar-app`:** application code, UI components, Video & Image configs, trained `.pth` model checkpoints (`models/*.pth` & `models_image/*.pth`), Video & Image `results/` metrics and figures, Video sample clips/cache (`samples/`), and Image held-out test samples (`samples_image/`). Teammates only need to clone the branch, install `requirements.txt`, and run Streamlit.
 
 ```
 cadet_ar/
@@ -75,12 +74,12 @@ cadet_ar/
 │   ├── results.py                      ✅ Unified Video | Image Results page
 │   └── about.py                        ✅ Team, Guide, Video & Image dataset/system details
 ├── models/
-│   ├── best_clean_model.pth            ⚠️  NOT in git (44 MB) — copy manually for Video Clean model
-│   ├── best_fgsm_model.pth             ⚠️  NOT in git (44 MB) — copy manually for Video FGSM model
+│   ├── best_clean_model.pth            ✅ Committed (Video Clean model checkpoint)
+│   ├── best_fgsm_model.pth             ✅ Committed (Video FGSM model checkpoint)
 │   ├── deploy_config.json              ✅ Video temperatures & thresholds
 │   └── results/                        ✅ Video evaluation CSVs/JSONs & 19 figures
 ├── models_image/
-│   ├── image_cadet_82a4b8328654_20261210_0903_weights.pth  ⚠️  NOT in git (84 MB) — copy manually for Image CADET
+│   ├── image_cadet_82a4b8328654_20261210_0903_weights.pth  ✅ Committed (Image CADET checkpoint)
 │   ├── deploy_config.json                                  ✅ Image CADET config, T & threshold
 │   ├── dataset_info.json                                   ✅ Split counts & manifest fingerprint
 │   ├── image_cadet_82a4b8328654_20261210_0903_training_info.json ✅ Full CADET v5 training metadata
@@ -125,22 +124,15 @@ pip install -r requirements.txt
 
 ## 4. Required model checkpoints
 
-Because `.pth` binaries are large (44–84 MB each), they are excluded by `.gitignore`. Copy the three trained checkpoints after cloning:
+> [!NOTE]
+> All three trained `.pth` checkpoints, JSON configs (`deploy_config.json`, `dataset_info.json`, `*_training_info.json`), all **Results** figures/CSVs, and all **Sample** clips/images are **already committed** in `cadet-ar-app`.
 
-```bash
-# Video checkpoints -> models/
-cp /path/to/best_clean_model.pth  models/best_clean_model.pth
-cp /path/to/best_fgsm_model.pth   models/best_fgsm_model.pth
+The following checkpoints are verified on startup / inference:
+- `models/best_clean_model.pth` (Video Clean-trained EfficientNet-B1 + LSTM)
+- `models/best_fgsm_model.pth` (Video FGSM-trained EfficientNet-B1 + LSTM)
+- `models_image/image_cadet_82a4b8328654_20261210_0903_weights.pth` (Image CADET `legacy_xception`)
 
-# Image CADET checkpoint -> models_image/
-cp /path/to/image_cadet_82a4b8328654_20261210_0903_weights.pth \
-   models_image/image_cadet_82a4b8328654_20261210_0903_weights.pth
-```
-
-- All JSON configs (`deploy_config.json`, `dataset_info.json`, `*_training_info.json`), all **Results** figures/CSVs, and all **Sample** clips/images are already committed in `cadet-ar-app`.
-- If the Video `.pth` files are missing, `app.py` stops on startup with a clear setup notice listing the missing paths.
-- If the Image `.pth` file is missing, the app still starts for Video + Image **Method** / **Results** / **About** pages and pre-computed Image sample previews, while showing a setup warning before live Image inference.
-- Both directory-unpacked PyTorch checkpoint folders and single-file `.pth` zip archives are supported by `image_inference.py`.
+The checkpoints are loaded with `torch.load(..., weights_only=False)` via `model_state_dict` (both directory-unpacked PyTorch checkpoint folders and single-file `.pth` zip archives are supported by `image_inference.py`).
 
 ---
 
@@ -241,7 +233,7 @@ Measured on an Apple M-series CPU (no GPU):
 For hosting platforms (Streamlit Community Cloud, Hugging Face Spaces, VM, or Docker):
 1. Set entrypoint to `cadet_ar/app.py` and install dependencies from `cadet_ar/requirements.txt`.
 2. Verify Python `>= 3.10` and `opencv-python==4.14.0.94`.
-3. Provision the three checkpoint binaries (`models/best_clean_model.pth`, `models/best_fgsm_model.pth`, and `models_image/image_cadet_82a4b8328654_20261210_0903_weights.pth`) on disk alongside the committed `models/results/`, `models_image/results/`, `samples/`, and `samples_image/` folders.
+3. Clone `cadet-ar-app` directly — all checkpoints (`models/*.pth`, `models_image/*.pth`), `models/results/`, `models_image/results/`, `samples/`, and `samples_image/` are included in the branch.
 
 ---
 

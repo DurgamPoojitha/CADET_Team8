@@ -9,14 +9,14 @@ venv/
 env/
 kaggle_env/
 
-# Model checkpoints & oversized raw prediction dumps (supply manually or via Drive/LFS)
-models/*.pth
-models_image/*.pth
+# Oversized raw per-sample dump (optional; website uses manifest.json & summary tables)
 models_image/results/test_predictions.csv
 
-# Keep results data, sample clips/caches, and configs tracked
+# Keep checkpoints, results data, sample clips/caches, and configs tracked
+!models/*.pth
 !models/results/
 !models/deploy_config.json
+!models_image/*.pth
 !models_image/deploy_config.json
 !models_image/dataset_info.json
 !models_image/*_training_info.json
